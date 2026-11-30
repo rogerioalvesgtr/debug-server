@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Debug Server</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">◆</span> Debug Server</div>
+    <nav class="tabs">
+      <button data-tab="requests" class="active">Requisições <span class="badge" id="reqCount">0</span></button>
+      <button data-tab="rules">Regras <span class="badge" id="ruleCount">0</span></button>
+      <button data-tab="settings">Configurações</button>
+    </nav>
+    <div class="endpoint">
+      <span class="muted">Endpoint</span>
+      <code id="baseUrl">…</code>
+      <button class="icon" id="copyBase" title="Copiar URL">⧉</button>
+      <span class="conn" id="conn" title="Conexão em tempo real"></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- REQUISIÇÕES -->
+    <section class="tab" id="tab-requests">
+      <aside class="list-pane">
+        <div class="toolbar">
+          <input id="filter" type="search" placeholder="Filtrar: método, path, status, ação…">
+          <button id="pauseBtn" title="Pausar atualização ao vivo">⏸</button>
+          <button id="clearBtn" class="danger" title="Apagar todas">🗑</button>
+        </div>
+        <div class="pending hidden" id="pendingBar"></div>
+        <ul class="list" id="reqList"></ul>
+      </aside>
+      <div class="detail-pane" id="reqDetail">
+        <div class="empty" id="emptyHelp"></div>
+      </div>
+    </section>
+
+    <!-- REGRAS -->
+    <section class="tab hidden" id="tab-rules">
+      <aside class="list-pane">
+        <div class="toolbar">
+          <button id="newRuleBtn" class="primary">+ Nova regra</button>
+          <button id="exportRulesBtn" title="Exportar JSON">Exportar</button>
+          <label class="btn" title="Importar JSON (substitui as regras)">Importar<input type="file" id="importRules" accept=".json,application/json" hidden></label>
+        </div>
+        <p class="hint">As regras são avaliadas de cima para baixo; a primeira que casar responde. Sem regra → ação padrão (Configurações).</p>
+        <ul class="list" id="ruleList"></ul>
+      </aside>
+      <div class="detail-pane" id="ruleEditor">
+        <div class="empty">Selecione uma regra ou crie uma nova.</div>
+      </div>
+    </section>
+
+    <!-- CONFIGURAÇÕES -->
+    <section class="tab hidden" id="tab-settings">
+      <div class="detail-pane wide" id="settingsPane"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>
