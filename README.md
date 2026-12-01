@@ -21,6 +21,8 @@ npm start          # ou: npm run dev (reinicia ao editar)
 
 ### Variáveis de ambiente
 
+Crie um `.env` na raiz do projeto (veja `.env.example`). Ele é carregado automaticamente, não importa de qual diretório o processo seja iniciado. Variáveis já definidas no ambiente (systemd, docker, pm2) têm prioridade sobre o arquivo. Para usar outro arquivo, defina `ENV_FILE=/caminho/.env`.
+
 | Variável | Padrão | Descrição |
 |---|---|---|
 | `PORT` | `3000` | Porta de captura/mock/proxy |

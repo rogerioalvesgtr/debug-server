@@ -3,6 +3,15 @@ import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
+// Carrega <raiz do projeto>/.env (se existir), independente do diretório de onde o processo foi iniciado.
+// Variáveis já definidas no ambiente (systemd, docker, pm2...) têm prioridade sobre o arquivo.
+const ENV_FILE = process.env.ENV_FILE || path.join(ROOT, '.env');
+try {
+  process.loadEnvFile(ENV_FILE);
+} catch (err) {
+  if (err.code !== 'ENOENT') console.warn(`Aviso: falha ao ler ${ENV_FILE}: ${err.message}`);
+}
+
 function int(v, def) {
   const n = Number.parseInt(v, 10);
   return Number.isFinite(n) ? n : def;
