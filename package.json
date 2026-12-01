@@ -13,6 +13,9 @@
   "type": "module",
   "dependencies": {
     "express": "^5.3.0",
-    "undici": "^7.30.2"
+    "undici": "^6.29.1"
+  },
+  "engines": {
+    "node": ">=18.17"
   }
 }
